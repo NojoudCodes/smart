@@ -1,9 +1,16 @@
 import HeroActionGroup from '../ui/HeroActionGroup'
 import heroImg from '../../assets/images/hero-img.jpeg'
 import { CiForkAndKnife } from "react-icons/ci";
+import reviews from '../../data/reviews.json'
 
 import { CiSearch } from 'react-icons/ci'
 import { Link } from 'react-router'
+
+// تُحسب مرة واحدة عند تحميل الملف
+const totalReviews = reviews.length
+const positivePercent = Math.round(
+  (reviews.filter(r => r.rating >= 4).length / totalReviews) * 100
+)
 
 export default function Hero() {
   return (
@@ -48,10 +55,10 @@ export default function Hero() {
         </div>
         <div className="flex items-center gap-3 w-full h-15 rounded-lg px-5 bg-mute">
           <p className='surface font-bold'>
-            92%
+            {positivePercent}%
           </p>
           <p className='text-white'>
-            رضا عام · ١٫٤ ألف مراجعة
+            رضا عام · {totalReviews.toLocaleString('ar-SA', { useGrouping: false })} مراجعة
           </p>
         </div>
       </div>

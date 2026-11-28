@@ -7,6 +7,7 @@ import PlaceLayout from "./pages/PlaceDetails/PlaceLayout";
 import PlaceOverview from "./pages/PlaceDetails/PlaceOverview";
 import InsightsTab from "./pages/PlaceDetails/InsightsTab";
 import Reviews from "./pages/PlaceDetails/Reviews";
+import Dashboard from "./pages/Dashboard";
 
 export default function App() {
   return (
@@ -20,6 +21,7 @@ export default function App() {
           <Route path="insights" element={<InsightsTab />} />
           <Route path="reviews" element={<Reviews />} />
         </Route>
+        <Route path="/dashboard" element={<Dashboard />} />
       </Routes>
     </>
   );

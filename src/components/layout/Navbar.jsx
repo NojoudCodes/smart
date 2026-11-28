@@ -8,6 +8,7 @@ import useTheme from "../../hooks/useTheme"
 const NAVBAR = [
   { navTitle: 'الرئيسية', navUrl: '/' },
   { navTitle: 'البحث', navUrl: '/search' },
+  { navTitle: 'لوحة التحكم', navUrl: '/dashboard' },
 ]
 
 export default function Navbar() {
@@ -46,7 +47,7 @@ export default function Navbar() {
                 key={navbar.navTitle}
                 to={navbar.navUrl}
                 className={`text-mute hover:text-accent hover:border-b hover:border-b-accent ${
-                  pathname === navbar.navUrl ? "!text-accent border-b border-b-accent" : ""
+                  pathname === navbar.navUrl ? "text-accent border-b border-b-accent" : ""
                 }`}
               >
                 {navbar.navTitle}
