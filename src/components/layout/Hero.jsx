@@ -31,7 +31,7 @@ export default function Hero() {
             text="اختر بثقة"
           />
         </div>
-        <Link to='' className="bg-accent text-white flex justify-center items-center h-13 w-40 rounded-lg mt-7">
+        <Link to='/search' className="bg-accent text-white flex justify-center items-center h-13 w-40 rounded-lg mt-7">
           ابدأ الاستكشاف
         </Link>
       </div>
