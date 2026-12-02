@@ -1,19 +1,19 @@
-import { useState, useMemo } from 'react';
-import PlaceCard from '../components/ui/PlaceCard';
-import FilterButton from '../components/ui/FilterButton';
-import { FiSearch, FiChevronRight, FiChevronLeft } from 'react-icons/fi';
-import { FaUtensils, FaCoffee, FaShoppingBag } from 'react-icons/fa';
-import placesData from '../data/places.json';
+import { useState, useMemo } from "react";
+import PlaceCard from "../components/ui/PlaceCard";
+import FilterButton from "../components/ui/FilterButton";
+import { FiSearch, FiChevronRight, FiChevronLeft } from "react-icons/fi";
+import { FaUtensils, FaCoffee, FaShoppingBag } from "react-icons/fa";
+import placesData from "../data/places.json";
 
 const CATEGORY_MAP = {
-  مطاعم: { label: 'مطعم', icon: FaUtensils },
-  كافيهات: { label: 'مقهى', icon: FaCoffee },
-  مولات: { label: 'مول', icon: FaShoppingBag },
+  مطاعم: { label: "مطعم", icon: FaUtensils },
+  كافيهات: { label: "مقهى", icon: FaCoffee },
+  مولات: { label: "مول", icon: FaShoppingBag },
 };
 
 const PAGE_SIZE = 12;
 
-const toArabic = (n) => n.toLocaleString('ar-SA');
+const toArabic = (n) => n.toLocaleString("ar-SA");
 
 // Builds e.g. [1, '...', 4, 5, 6, '...', 12]
 function getPageNumbers(current, total) {
@@ -23,9 +23,9 @@ function getPageNumbers(current, total) {
   const start = Math.max(2, current - 1);
   const end = Math.min(total - 1, current + 1);
 
-  if (start > 2) pages.push('...');
+  if (start > 2) pages.push("...");
   for (let i = start; i <= end; i++) pages.push(i);
-  if (end < total - 1) pages.push('...');
+  if (end < total - 1) pages.push("...");
   pages.push(total);
 
   return pages;
@@ -35,10 +35,13 @@ function Pagination({ page, totalPages, onChange }) {
   if (totalPages <= 1) return null;
 
   const base =
-    'min-w-10 h-10 px-3 rounded-full text-sm font-medium flex items-center justify-center transition-colors';
+    "min-w-10 h-10 px-3 rounded-full text-sm font-medium flex items-center justify-center transition-colors";
 
   return (
-    <nav className="flex items-center justify-center gap-2 pt-4" aria-label="التنقل بين الصفحات">
+    <nav
+      className="flex items-center justify-center gap-2 pt-4"
+      aria-label="التنقل بين الصفحات"
+    >
       {/* In RTL, "previous" sits on the right */}
       <button
         onClick={() => onChange(page - 1)}
@@ -50,22 +53,24 @@ function Pagination({ page, totalPages, onChange }) {
       </button>
 
       {getPageNumbers(page, totalPages).map((n, i) =>
-        n === '...' ? (
-          <span key={`dots-${i}`} className="text-gray-400 px-1">…</span>
+        n === "..." ? (
+          <span key={`dots-${i}`} className="text-gray-400 px-1">
+            …
+          </span>
         ) : (
           <button
             key={n}
             onClick={() => onChange(n)}
-            aria-current={n === page ? 'page' : undefined}
+            aria-current={n === page ? "page" : undefined}
             className={`${base} ${
               n === page
-                ? 'bg-[#6B5AED] text-white shadow-sm'
-                : 'bg-white text-gray-600 shadow-sm hover:bg-gray-50'
+                ? "bg-[#6B5AED] text-white shadow-sm"
+                : "bg-white text-gray-600 shadow-sm hover:bg-gray-50"
             }`}
           >
             {toArabic(n)}
           </button>
-        )
+        ),
       )}
 
       <button
@@ -81,8 +86,8 @@ function Pagination({ page, totalPages, onChange }) {
 }
 
 export default function Search() {
-  const [activeFilter, setActiveFilter] = useState('type');
-  const [query, setQuery] = useState('');
+  const [activeFilter, setActiveFilter] = useState("type");
+  const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
 
   const filteredPlaces = useMemo(() => {
@@ -92,11 +97,13 @@ export default function Search() {
         !q ||
         p.name.includes(q) ||
         p.city.includes(q) ||
-        CATEGORY_MAP[p.category]?.label.includes(q)
+        CATEGORY_MAP[p.category]?.label.includes(q),
     );
 
-    if (activeFilter === 'rating') {
-      list = [...list].sort((a, b) => b.rating - a.rating || b.reviews - a.reviews);
+    if (activeFilter === "rating") {
+      list = [...list].sort(
+        (a, b) => b.rating - a.rating || b.reviews - a.reviews,
+      );
     }
     return list;
   }, [query, activeFilter]);
@@ -105,8 +112,12 @@ export default function Search() {
   const currentPage = Math.min(page, totalPages);
 
   const places = useMemo(
-    () => filteredPlaces.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE),
-    [filteredPlaces, currentPage]
+    () =>
+      filteredPlaces.slice(
+        (currentPage - 1) * PAGE_SIZE,
+        currentPage * PAGE_SIZE,
+      ),
+    [filteredPlaces, currentPage],
   );
 
   const handleQueryChange = (e) => {
@@ -121,7 +132,7 @@ export default function Search() {
 
   const handlePageChange = (n) => {
     setPage(n);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
@@ -141,23 +152,40 @@ export default function Search() {
         </div>
 
         <div className="flex items-center gap-3">
-          <FilterButton label="نوع النشاط" active={activeFilter === 'type'} onClick={() => handleFilterChange('type')} />
-          <FilterButton label="المنطقة" active={activeFilter === 'region'} onClick={() => handleFilterChange('region')} />
-          <FilterButton label="الأعلى تقييماً" active={activeFilter === 'rating'} onClick={() => handleFilterChange('rating')} />
+          <FilterButton
+            label="نوع النشاط"
+            active={activeFilter === "type"}
+            onClick={() => handleFilterChange("type")}
+          />
+          <FilterButton
+            label="المنطقة"
+            active={activeFilter === "region"}
+            onClick={() => handleFilterChange("region")}
+          />
+          <FilterButton
+            label="الأعلى تقييماً"
+            active={activeFilter === "rating"}
+            onClick={() => handleFilterChange("rating")}
+          />
         </div>
 
         <div className="pt-2 flex items-baseline justify-between">
           <h2 className="text-xl font-bold text-[#1F1B4E]">أماكن مقترحة</h2>
-          <span className="text-sm text-gray-500">{toArabic(filteredPlaces.length)} نتيجة</span>
+          <span className="text-sm text-gray-500">
+            {toArabic(filteredPlaces.length)} نتيجة
+          </span>
         </div>
 
         {places.length === 0 ? (
-          <p className="text-center text-gray-500 py-12">لا توجد نتائج مطابقة لبحثك</p>
+          <p className="text-center text-gray-500 py-12">
+            لا توجد نتائج مطابقة لبحثك
+          </p>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {places.map((p) => (
               <PlaceCard
                 key={p.id}
+                id={p.id}
                 name={p.name}
                 category={CATEGORY_MAP[p.category]?.label ?? p.category}
                 location={p.city}
@@ -169,7 +197,11 @@ export default function Search() {
           </div>
         )}
 
-        <Pagination page={currentPage} totalPages={totalPages} onChange={handlePageChange} />
+        <Pagination
+          page={currentPage}
+          totalPages={totalPages}
+          onChange={handlePageChange}
+        />
       </div>
     </div>
   );
