@@ -1,35 +1,30 @@
-import { useOutletContext } from "react-router";
-import Gallery from "./components/Gallery";
+import Card from "../../components/ui/Card";
+import { CATEGORY_LABEL } from "./data";
 
-export default function PlaceOverview() {
-  const { place } = useOutletContext();
+export default function PlaceOverview({ place }) {
+  const details = [
+    {
+      label: "التصنيف",
+      value: CATEGORY_LABEL[place.category] ?? place.category,
+    },
+    { label: "المدينة", value: place.city },
+    { label: "التقييم", value: place.rating },
+    { label: "عدد التقييمات", value: place.reviews },
+  ];
 
   return (
-    <main className="mt-4 pb-10 lg:mt-8 lg:grid lg:grid-cols-[1fr_360px] lg:items-start lg:gap-10">
-      <section>
-        <p className="leading-7 md:text-lg lg:leading-8">{place.description}</p>
-        <Gallery photos={place.photos} />
-      </section>
+    <Card>
+      {/* تفاصيل المكان */}
+      <h2 className="mb-4 text-lg font-bold text-ink">معلومات المكان</h2>
 
-      <aside className="mt-2 lg:sticky lg:top-6 lg:mt-0">
-        <dl className="divide-y divide-line rounded-lg bg-card lg:rounded-2xl">
-          <div className="p-4">
-            <dt className="text-sm text-accent">العنوان</dt>
-            <dd className="mt-3">{place.address}</dd>
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+        {details.map((item) => (
+          <div key={item.label} className="rounded-xl bg-bg p-4">
+            <p className="mb-2 text-sm text-mute">{item.label}</p>
+            <p className="font-bold text-ink">{item.value}</p>
           </div>
-          <div className="p-4">
-            <dt className="text-sm text-accent">ساعات العمل</dt>
-            <dd className="mt-3">{place.hours}</dd>
-          </div>
-        </dl>
-
-        <a
-          href={place.mapUrl}
-          className="mt-6 flex h-12 w-full items-center justify-center rounded-lg bg-brand text-base font-bold text-white transition-colors hover:bg-brand-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-        >
-          فتح على الخريطة
-        </a>
-      </aside>
-    </main>
+        ))}
+      </div>
+    </Card>
   );
 }
